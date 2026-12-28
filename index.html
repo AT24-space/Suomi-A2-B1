@@ -1,0 +1,1130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Suomi Sanasto — A2·B1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:#0f0e0c; --ink2:#4a4743; --ink3:#9a9690;
+  --paper:#faf8f4; --surface:#f2efe9; --line:#e4e0d8;
+  --accent:#2d6a4f; --accent2:#52b788; --accent3:#b7e4c7;
+  --warn:#c77d3d; --danger:#c0392b; --blue:#1d6fa4; --gold:#d4a017;
+  --card:#ffffff; --r:10px; --r-lg:16px;
+  --shadow:0 2px 8px rgba(0,0,0,0.08); --shadow-md:0 4px 20px rgba(0,0,0,0.12);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Outfit',sans-serif;background:var(--paper);color:var(--ink);min-height:100vh;font-size:14px;line-height:1.5;}
+
+/* TOPBAR */
+.topbar{background:var(--ink);color:var(--paper);padding:0 20px;display:flex;align-items:center;gap:16px;height:52px;position:sticky;top:0;z-index:100;}
+.logo{font-family:'DM Serif Display',serif;font-size:20px;letter-spacing:-0.3px;white-space:nowrap;}
+.logo span{color:var(--accent2);font-style:italic;}
+.level-pill{font-size:11px;font-weight:600;letter-spacing:.08em;padding:3px 10px;border-radius:999px;background:var(--accent);color:#fff;}
+.topbar-stats{margin-left:auto;display:flex;gap:18px;font-size:12px;color:rgba(255,255,255,0.6);}
+.topbar-stats strong{color:#fff;font-weight:600;}
+
+/* TABS */
+.tabs{display:flex;background:var(--surface);border-bottom:1px solid var(--line);padding:0 20px;overflow-x:auto;}
+.tab{padding:10px 20px;cursor:pointer;font-weight:500;font-size:13px;color:var(--ink3);border-bottom:2px solid transparent;transition:all .15s;white-space:nowrap;user-select:none;}
+.tab:hover{color:var(--ink2);}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent);}
+
+/* PAGES */
+.page{display:none;padding:16px 20px;max-width:1600px;}
+.page.visible{display:block;}
+
+/* TOOLBAR */
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:12px 16px;margin-bottom:14px;}
+.toolbar-section{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.toolbar-divider{width:1px;height:28px;background:var(--line);flex-shrink:0;}
+
+input,select,textarea{font-family:'Outfit',sans-serif;font-size:13px;padding:7px 11px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper);color:var(--ink);transition:border-color .15s,box-shadow .15s;outline:none;}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(45,106,79,.12);}
+button{font-family:'Outfit',sans-serif;font-size:13px;font-weight:500;padding:7px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);color:var(--ink2);cursor:pointer;transition:all .15s;white-space:nowrap;}
+button:hover{background:var(--surface);border-color:#bbb;}
+button:active{transform:scale(.98);}
+.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent);}
+.btn-primary:hover{background:#245840;border-color:#245840;}
+.btn-danger{color:var(--danger);border-color:#fcc;}
+.btn-danger:hover{background:#fff5f5;}
+.btn-sm{font-size:11px;padding:4px 9px;border-radius:7px;}
+
+/* STAT PILLS */
+.stat-pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);white-space:nowrap;}
+.stat-pill strong{color:var(--ink);font-weight:600;}
+.stat-pill.green{border-color:var(--accent3);background:#edf7f0;color:#1b5e38;}
+.stat-pill.green strong{color:var(--accent);}
+
+/* PROGRESS */
+.progress-wrap{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px 18px;margin-bottom:14px;}
+.progress-label{display:flex;justify-content:space-between;font-size:12px;color:var(--ink3);margin-bottom:8px;}
+.progress-label strong{color:var(--ink);}
+.progress-bar{height:8px;background:var(--surface);border-radius:999px;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:999px;transition:width .5s ease;}
+.level-bars{display:flex;gap:12px;margin-top:10px;}
+.level-bar-item{flex:1;}
+.level-bar-label{font-size:11px;font-weight:600;letter-spacing:.05em;color:var(--ink3);margin-bottom:4px;}
+.level-bar-a2 .progress-fill{background:var(--blue);}
+.level-bar-b1 .progress-fill{background:var(--warn);}
+
+/* PRACTICE GRID */
+.grid{display:grid;gap:8px;}
+.word-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;transition:box-shadow .15s;}
+.word-card:hover{box-shadow:var(--shadow);}
+.word-card.mastered{opacity:.5;}
+.card-head{padding:10px 11px 8px;background:var(--surface);border-bottom:1px solid var(--line);}
+.word-en{font-size:11px;font-weight:500;color:var(--ink2);margin-bottom:2px;word-break:break-word;}
+.word-fi{font-size:15px;font-weight:700;color:var(--ink);font-family:'DM Serif Display',serif;word-break:break-word;line-height:1.2;}
+.word-ar{font-size:12px;direction:rtl;color:var(--ink3);margin-top:2px;word-break:break-word;}
+.word-ex{font-size:11px;color:var(--blue);font-style:italic;margin-top:3px;word-break:break-word;line-height:1.3;}
+.card-badges{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px;align-items:center;}
+.badge{font-size:9px;font-weight:600;letter-spacing:.06em;padding:2px 6px;border-radius:5px;text-transform:uppercase;}
+.badge-a2{background:#dbeafe;color:#1e40af;}
+.badge-b1{background:#fef3c7;color:#92400e;}
+.badge-cat{background:var(--surface);color:var(--ink3);border:1px solid var(--line);}
+/* SRS badge */
+.badge-srs-new{background:#f3e8ff;color:#6b21a8;}
+.badge-srs-learn{background:#fef9c3;color:#854d0e;}
+.badge-srs-review{background:#dcfce7;color:#166534;}
+.badge-srs-due{background:#fee2e2;color:#991b1b;}
+.card-meta{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px;align-items:center;}
+.meta-btn{font-size:10px;padding:2px 7px;border-radius:6px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--ink3);transition:all .1s;}
+.meta-btn:hover{background:var(--surface);}
+.meta-btn.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+.meta-btn.danger{color:var(--danger);border-color:#fcc;}
+.meta-btn.danger:hover{background:#fff5f5;}
+.card-reps{padding:8px;}
+.rep-line{height:24px;border-bottom:1px dashed #eee;display:flex;align-items:center;}
+.rep-line:last-child{border-bottom:none;}
+.rep-input{width:100%;border:none;outline:none;background:transparent;font-size:12px;padding:1px 0;font-family:'DM Mono',monospace;color:var(--ink2);}
+.card-review{padding:8px 10px;background:#fffdf0;border-top:1px solid #f0e8c0;}
+.review-label{font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;}
+.review-input{width:100%;border:1px solid #e8d99e;border-radius:6px;font-size:11px;padding:4px 6px;background:#fffef7;}
+
+/* hide Finnish */
+.hide-fi .word-fi{visibility:hidden;}
+.hide-fi .rep-input{color:transparent;caret-color:var(--ink);}
+
+/* SRS due highlight */
+.word-card.srs-due{border-color:#fca5a5;}
+.word-card.srs-due .card-head{background:#fff5f5;}
+
+/* FLASHCARD */
+.flashcard-wrap{max-width:520px;margin:30px auto;}
+.flashcard-counter{text-align:center;font-size:12px;color:var(--ink3);margin-bottom:20px;}
+.flashcard{perspective:1200px;height:240px;cursor:pointer;margin-bottom:20px;}
+.flashcard-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.4,0,.2,1);}
+.flashcard.flipped .flashcard-inner{transform:rotateY(180deg);}
+.flashcard-face{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;border:1px solid var(--line);}
+.flashcard-front{background:var(--card);box-shadow:var(--shadow-md);}
+.flashcard-back{background:var(--accent);transform:rotateY(180deg);color:#fff;box-shadow:var(--shadow-md);}
+.fc-hint{font-size:11px;color:var(--ink3);margin-bottom:12px;letter-spacing:.05em;}
+.fc-word{font-family:'DM Serif Display',serif;font-size:36px;color:var(--ink);line-height:1.1;}
+.fc-sub{font-size:14px;color:var(--ink2);margin-top:8px;}
+.fc-ex{font-size:12px;color:rgba(255,255,255,.7);font-style:italic;margin-top:6px;max-width:340px;}
+.flashcard-back .fc-word{color:#fff;font-size:32px;}
+.flashcard-back .fc-sub{color:rgba(255,255,255,.75);}
+.flashcard-back .fc-hint{color:rgba(255,255,255,.6);}
+.fc-badge{position:absolute;top:14px;right:14px;font-size:9px;font-weight:700;padding:3px 8px;border-radius:999px;letter-spacing:.06em;}
+.fc-controls{display:flex;gap:10px;justify-content:center;margin-bottom:16px;}
+.fc-btn{padding:10px 24px;border-radius:var(--r-lg);font-size:14px;font-weight:600;}
+.fc-btn-know{background:var(--accent);color:#fff;border-color:var(--accent);}
+.fc-btn-know:hover{background:#245840;}
+.fc-btn-skip{background:var(--surface);}
+
+/* QUIZ */
+.quiz-wrap{max-width:600px;margin:30px auto;}
+.quiz-box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:var(--shadow-md);}
+.quiz-mode-tabs{display:flex;gap:6px;margin-bottom:18px;}
+.quiz-mode-tab{flex:1;text-align:center;padding:8px;border-radius:var(--r);border:1px solid var(--line);cursor:pointer;font-size:13px;font-weight:500;color:var(--ink3);transition:all .15s;}
+.quiz-mode-tab.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+.quiz-counter{font-size:12px;color:var(--ink3);margin-bottom:4px;}
+.quiz-progress{height:3px;background:var(--surface);border-radius:999px;margin-bottom:20px;overflow:hidden;}
+.quiz-prog-fill{height:100%;background:var(--accent2);border-radius:999px;transition:width .3s;}
+.quiz-question{font-family:'DM Serif Display',serif;font-size:32px;color:var(--ink);margin-bottom:6px;line-height:1.1;}
+.quiz-sub{font-size:14px;color:var(--ink3);direction:rtl;margin-bottom:6px;min-height:20px;}
+.quiz-ex{font-size:13px;color:var(--blue);font-style:italic;margin-bottom:16px;min-height:18px;}
+.quiz-input-row{display:flex;gap:8px;margin-bottom:10px;}
+.quiz-input{flex:1;font-size:16px;padding:10px 14px;border-radius:var(--r-lg);font-family:'DM Mono',monospace;}
+.quiz-result{border-radius:var(--r);padding:12px 14px;font-size:14px;min-height:46px;margin-bottom:12px;}
+.quiz-result.ok{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;}
+.quiz-result.bad{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;}
+.quiz-result.neutral{background:var(--surface);border:1px solid var(--line);color:var(--ink3);}
+.quiz-actions{display:flex;gap:8px;}
+/* Multiple choice */
+.mc-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+.mc-btn{padding:14px 16px;border-radius:var(--r-lg);text-align:left;font-size:14px;font-family:'DM Serif Display',serif;line-height:1.2;transition:all .15s;cursor:pointer;}
+.mc-btn:hover:not(:disabled){background:var(--surface);border-color:var(--accent2);}
+.mc-btn.correct{background:#f0fdf4;border-color:#22c55e;color:#166534;}
+.mc-btn.wrong{background:#fef2f2;border-color:#ef4444;color:#991b1b;}
+.mc-btn:disabled{cursor:default;}
+
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px;}
+.stat-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px 18px;}
+.stat-card .stat-num{font-family:'DM Serif Display',serif;font-size:36px;color:var(--ink);line-height:1;margin-bottom:4px;}
+.stat-card .stat-label{font-size:12px;color:var(--ink3);font-weight:500;}
+.stat-card.accent{background:var(--accent);border-color:var(--accent);}
+.stat-card.accent .stat-num,.stat-card.accent .stat-label{color:#fff;}
+.stat-card.accent .stat-label{opacity:.7;}
+.category-list{display:flex;flex-direction:column;gap:8px;}
+.cat-row{display:flex;align-items:center;gap:10px;font-size:13px;}
+.cat-name{width:120px;color:var(--ink2);flex-shrink:0;font-size:12px;}
+.cat-bar-wrap{flex:1;height:6px;background:var(--surface);border-radius:999px;overflow:hidden;}
+.cat-bar-fill{height:100%;background:var(--accent2);border-radius:999px;}
+.cat-count{font-size:12px;color:var(--ink3);width:50px;text-align:right;flex-shrink:0;}
+
+/* SRS panel */
+.srs-queue{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
+.srs-stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:12px 16px;text-align:center;flex:1;min-width:100px;}
+.srs-stat .sn{font-family:'DM Serif Display',serif;font-size:28px;line-height:1;}
+.srs-stat .sl{font-size:11px;color:var(--ink3);margin-top:3px;}
+
+/* MANAGE */
+.manage-panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px;margin-bottom:14px;}
+.panel-title{font-size:13px;font-weight:600;color:var(--ink2);margin-bottom:12px;letter-spacing:.02em;}
+.form-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px;}
+.form-row label{font-size:12px;color:var(--ink3);min-width:60px;}
+.form-row input,.form-row select{flex:1;min-width:120px;}
+
+/* TOAST */
+#toast{position:fixed;bottom:24px;right:24px;padding:10px 18px;background:var(--ink);color:var(--paper);border-radius:var(--r-lg);font-size:13px;font-weight:500;display:none;z-index:9999;box-shadow:var(--shadow-md);animation:toastIn .25s ease;}
+@keyframes toastIn{from{transform:translateY(12px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+
+@media(max-width:600px){.topbar-stats{display:none;}.flashcard{height:200px;}.fc-word{font-size:28px;}.mc-options{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo">Suomi <span>Sanasto</span></div>
+  <div class="level-pill">A2 · B1</div>
+  <div class="topbar-stats">
+    <span>Words: <strong id="topTotal">0</strong></span>
+    <span>Mastered: <strong id="topMastered">0</strong></span>
+    <span>Goal: <strong>3000</strong></span>
+    <span style="color:rgba(255,255,255,.25)">|</span>
+    <span title="Day streak">🔥 <strong id="topStreak">0</strong> day streak</span>
+    <span title="Time spent today">⏱ <strong id="topTime">0m</strong> today</span>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="tab active" data-tab="practice">Practice</div>
+  <div class="tab" data-tab="flashcard">Flashcards</div>
+  <div class="tab" data-tab="quiz">Quiz</div>
+  <div class="tab" data-tab="srs">SRS Review</div>
+  <div class="tab" data-tab="stats">Stats</div>
+  <div class="tab" data-tab="manage">Manage</div>
+</nav>
+
+<!-- ══ PRACTICE ══ -->
+<div class="page visible" id="page-practice">
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Progress to 3000 words</span><span><strong id="progCount">0</strong> / 3000</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="progFill" style="width:0%"></div></div>
+    <div class="level-bars">
+      <div class="level-bar-item level-bar-a2">
+        <div class="level-bar-label">A2</div>
+        <div class="progress-bar"><div class="progress-fill" id="progA2" style="width:0%"></div></div>
+      </div>
+      <div class="level-bar-item level-bar-b1">
+        <div class="level-bar-label">B1</div>
+        <div class="progress-bar"><div class="progress-fill" id="progB1" style="width:0%"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="toolbar-section">
+      <button id="btnToggleHide">Hide / Show Finnish</button>
+      <select id="practiceFilter">
+        <option value="not_mastered">Not mastered</option>
+        <option value="srs_due">SRS due today</option>
+        <option value="new_only">New only</option>
+        <option value="all">All words</option>
+      </select>
+      <select id="filterLevel">
+        <option value="all">All levels</option>
+        <option value="A2">A2 only</option>
+        <option value="B1">B1 only</option>
+      </select>
+      <select id="filterCat"><option value="all">All categories</option></select>
+    </div>
+    <div class="toolbar-divider"></div>
+    <div class="toolbar-section">
+      <label style="font-size:12px;color:var(--ink3)">Reps:</label>
+      <select id="selReps">
+        <option value="12">12</option>
+        <option value="15">15</option>
+        <option value="20" selected>20</option>
+      </select>
+      <label style="font-size:12px;color:var(--ink3)">Cols:</label>
+      <select id="selCols">
+        <option value="5">5</option>
+        <option value="8">8</option>
+        <option value="10" selected>10</option>
+        <option value="12">12</option>
+      </select>
+    </div>
+    <div class="toolbar-divider"></div>
+    <div class="toolbar-section">
+      <span class="stat-pill">Words: <strong id="statTotal">0</strong></span>
+      <span class="stat-pill green">Mastered: <strong id="statMastered">0</strong></span>
+      <span class="stat-pill">Shown: <strong id="statShown">0</strong></span>
+    </div>
+  </div>
+  <div id="grid" class="grid"></div>
+</div>
+
+<!-- ══ FLASHCARDS ══ -->
+<div class="page" id="page-flashcard">
+  <div class="flashcard-wrap">
+    <div class="toolbar" style="justify-content:center;gap:12px;">
+      <label style="font-size:12px;color:var(--ink3)">Mode:</label>
+      <select id="fcMode">
+        <option value="en2fi">English → Finnish</option>
+        <option value="fi2en">Finnish → English</option>
+        <option value="random">Random</option>
+      </select>
+      <select id="fcFilter">
+        <option value="all">All words</option>
+        <option value="not_mastered">Not mastered</option>
+        <option value="srs_due">SRS due today</option>
+        <option value="A2">A2 only</option>
+        <option value="B1">B1 only</option>
+      </select>
+      <button id="btnRestartFC">Restart</button>
+    </div>
+    <div class="flashcard-counter" id="fcCounter">0 / 0</div>
+    <div class="flashcard" id="flashcard" onclick="flipCard()">
+      <div class="flashcard-inner">
+        <div class="flashcard-face flashcard-front">
+          <div class="fc-hint" id="fcHintFront">Tap to reveal</div>
+          <div class="fc-word" id="fcWordFront">—</div>
+          <div class="fc-sub" id="fcSubFront"></div>
+          <div class="fc-badge badge-a2" id="fcBadge"></div>
+        </div>
+        <div class="flashcard-face flashcard-back">
+          <div class="fc-hint" id="fcHintBack">Answer</div>
+          <div class="fc-word" id="fcWordBack">—</div>
+          <div class="fc-sub" id="fcSubBack"></div>
+          <div class="fc-ex" id="fcEx"></div>
+        </div>
+      </div>
+    </div>
+    <div class="fc-controls" id="fcControls" style="display:none">
+      <button class="fc-btn fc-btn-skip" onclick="fcNext(false)">✗ Again</button>
+      <button class="fc-btn fc-btn-know" onclick="fcNext(true)">✓ Got it</button>
+    </div>
+    <div style="text-align:center;margin-top:8px;">
+      <button class="btn-sm" onclick="fcNext(false)" style="color:var(--ink3)">Skip →</button>
+    </div>
+    <div id="fcDone" style="display:none;text-align:center;padding:40px 0;">
+      <div style="font-family:'DM Serif Display',serif;font-size:32px;margin-bottom:8px;">Well done! 🎉</div>
+      <div style="color:var(--ink3);font-size:14px;margin-bottom:20px;">You've gone through all the cards.</div>
+      <button class="btn-primary" onclick="startFlashcards()">Start Again</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ QUIZ ══ -->
+<div class="page" id="page-quiz">
+  <div class="quiz-wrap">
+    <div class="toolbar" style="justify-content:center;gap:12px;margin-bottom:20px;">
+      <label style="font-size:12px;color:var(--ink3)">Set:</label>
+      <select id="quizFilter">
+        <option value="all">All words</option>
+        <option value="not_mastered">Not mastered</option>
+        <option value="srs_due">SRS due today</option>
+        <option value="practiced">Practiced</option>
+        <option value="A2">A2 only</option>
+        <option value="B1">B1 only</option>
+      </select>
+      <button id="btnStartQuiz" class="btn-primary">Restart Quiz</button>
+    </div>
+    <div class="quiz-box">
+      <div class="quiz-mode-tabs">
+        <div class="quiz-mode-tab active" data-mode="type" onclick="setQuizMode('type',this)">✏️ Type answer</div>
+        <div class="quiz-mode-tab" data-mode="mc" onclick="setQuizMode('mc',this)">🔤 Multiple choice</div>
+      </div>
+      <div class="quiz-counter" id="qCount">0 / 0</div>
+      <div class="quiz-progress"><div class="quiz-prog-fill" id="qProgFill" style="width:0%"></div></div>
+      <div class="quiz-question" id="qEn">—</div>
+      <div class="quiz-sub" id="qAr"></div>
+      <div class="quiz-ex" id="qEx"></div>
+      <!-- Type mode -->
+      <div id="typeMode">
+        <div class="quiz-input-row">
+          <input id="qAnswer" class="quiz-input" placeholder="Type in Finnish…" autocomplete="off" spellcheck="false"/>
+          <button class="btn-primary" id="btnCheck">Check</button>
+        </div>
+        <div class="quiz-result neutral" id="qResult">Type the Finnish word above.</div>
+        <div class="quiz-actions">
+          <button id="btnReveal" style="flex:1">Reveal Answer</button>
+          <button id="btnNext" style="flex:1">Next →</button>
+        </div>
+      </div>
+      <!-- Multiple choice mode -->
+      <div id="mcMode" style="display:none">
+        <div class="mc-options" id="mcOptions"></div>
+        <div class="quiz-result neutral" id="mcResult">Pick the correct Finnish word.</div>
+        <div class="quiz-actions">
+          <button id="btnMcNext" style="flex:1" disabled>Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SRS REVIEW ══ -->
+<div class="page" id="page-srs">
+  <div style="max-width:640px;margin:0 auto;">
+    <div class="srs-queue" id="srsQueue"></div>
+    <div id="srsCard" style="background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px;box-shadow:var(--shadow-md);text-align:center;">
+      <div id="srsFront">
+        <div style="font-size:11px;color:var(--ink3);margin-bottom:12px;letter-spacing:.05em;">ENGLISH</div>
+        <div id="srsWordEn" style="font-family:'DM Serif Display',serif;font-size:38px;color:var(--ink);margin-bottom:8px;">—</div>
+        <div id="srsWordAr" style="font-size:16px;color:var(--ink3);direction:rtl;margin-bottom:24px;"></div>
+        <button class="btn-primary" onclick="srsFlip()" style="padding:12px 36px;font-size:15px;">Show Finnish</button>
+      </div>
+      <div id="srsBack" style="display:none;">
+        <div style="font-size:11px;color:var(--ink3);margin-bottom:8px;letter-spacing:.05em;">FINNISH</div>
+        <div id="srsWordFi" style="font-family:'DM Serif Display',serif;font-size:38px;color:var(--accent);margin-bottom:6px;"></div>
+        <div id="srsWordEx" style="font-size:13px;color:var(--blue);font-style:italic;margin-bottom:24px;max-width:400px;margin-left:auto;margin-right:auto;line-height:1.5;"></div>
+        <div style="font-size:13px;color:var(--ink3);margin-bottom:14px;">How well did you know this?</div>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <button onclick="srsRate(0)" style="background:#fef2f2;border-color:#fca5a5;color:#991b1b;padding:10px 18px;border-radius:12px;">😓 Forgot</button>
+          <button onclick="srsRate(1)" style="background:#fff7ed;border-color:#fed7aa;color:#9a3412;padding:10px 18px;border-radius:12px;">😐 Hard</button>
+          <button onclick="srsRate(2)" style="background:#f0fdf4;border-color:#86efac;color:#166534;padding:10px 18px;border-radius:12px;">😊 Good</button>
+          <button onclick="srsRate(3)" style="background:#eff6ff;border-color:#93c5fd;color:#1e40af;padding:10px 18px;border-radius:12px;">🚀 Easy</button>
+        </div>
+      </div>
+    </div>
+    <div id="srsDone" style="display:none;text-align:center;padding:60px 20px;">
+      <div style="font-family:'DM Serif Display',serif;font-size:36px;margin-bottom:10px;">All caught up! 🎉</div>
+      <div style="color:var(--ink3);font-size:15px;margin-bottom:24px;">No more words due today. Come back tomorrow to keep your streak.</div>
+      <button class="btn-primary" onclick="initSRS()">Check again</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ STATS ══ -->
+<div class="page" id="page-stats">
+  <div class="stats-grid" id="statsGrid"></div>
+  <div class="manage-panel" style="margin-bottom:14px;">
+    <div class="panel-title">Activity — last 12 weeks</div>
+    <div id="calendarHeatmap" style="overflow-x:auto;"></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+    <div class="manage-panel">
+      <div class="panel-title">Words by category</div>
+      <div class="category-list" id="catList"></div>
+    </div>
+    <div class="manage-panel">
+      <div class="panel-title">Words by level</div>
+      <div class="category-list" id="levelList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MANAGE ══ -->
+<div class="page" id="page-manage">
+  <div class="manage-panel">
+    <div class="panel-title">Add new word</div>
+    <div class="form-row">
+      <label>English</label>
+      <input id="inEn" placeholder="English word or phrase" spellcheck="true"/>
+    </div>
+    <div class="form-row">
+      <label>Finnish</label>
+      <input id="inFi" placeholder="Finnish word or phrase" spellcheck="true"/>
+    </div>
+    <div class="form-row">
+      <label>Arabic</label>
+      <input id="inAr" placeholder="Arabic (optional)"/>
+    </div>
+    <div class="form-row">
+      <label>Example</label>
+      <input id="inEx" placeholder="Finnish example sentence (optional)" spellcheck="true"/>
+    </div>
+    <div class="form-row">
+      <label>Level</label>
+      <select id="inLevel"><option value="A2">A2</option><option value="B1">B1</option></select>
+      <label style="margin-left:12px;">Category</label>
+      <input id="inCat" placeholder="e.g. Food, Travel, Work…" list="catSuggestions"/>
+      <datalist id="catSuggestions">
+        <option value="Basics"><option value="Numbers"><option value="Colors">
+        <option value="Food & Drink"><option value="Family"><option value="Body">
+        <option value="Clothes"><option value="Home"><option value="Work">
+        <option value="School"><option value="Transport"><option value="Travel">
+        <option value="Nature"><option value="Time"><option value="Health">
+        <option value="Shopping"><option value="Sports"><option value="Feelings">
+        <option value="Weather"><option value="Verbs"><option value="Adjectives">
+      </datalist>
+    </div>
+    <button class="btn-primary" id="btnAdd" style="margin-top:4px;">Add Word</button>
+  </div>
+
+  <div class="manage-panel">
+    <div class="panel-title">Data management</div>
+    <div class="form-row">
+      <button id="btnExport">Export Anki CSV</button>
+      <button id="btnBackup">Backup JSON</button>
+      <button id="btnRestore">Restore JSON</button>
+      <input id="restoreFile" type="file" accept="application/json" style="display:none"/>
+      <button id="btnResetAll" class="btn-danger">Reset All</button>
+    </div>
+  </div>
+
+  <div class="manage-panel">
+    <div class="panel-title">Search & edit words</div>
+    <div class="form-row">
+      <input id="manageSearch" style="flex:1" placeholder="Search words…"/>
+      <select id="manageLevel">
+        <option value="all">All levels</option>
+        <option value="A2">A2</option>
+        <option value="B1">B1</option>
+      </select>
+    </div>
+    <div id="manageList" style="margin-top:10px;display:flex;flex-direction:column;gap:6px;max-height:400px;overflow-y:auto;"></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* ══════════════════════════════════════════════════════
+   STORAGE & INIT
+══════════════════════════════════════════════════════ */
+const STORAGE_KEY = "fi_vocab_a2b1_v1";
+const $ = id => document.getElementById(id);
+
+function showToast(msg, color="") {
+  const t = $("toast");
+  t.textContent = msg; t.style.background = color||""; t.style.display = "block";
+  clearTimeout(t._t); t._t = setTimeout(()=>t.style.display="none", 2800);
+}
+
+function safeRead(k){ try{const r=localStorage.getItem(k);return r?JSON.parse(r):null;}catch{return null;} }
+
+function normalizeWord(w) {
+  return {
+    en: String(w.en||""), fi: String(w.fi||""), ar: String(w.ar||""),
+    ex: String(w.ex||""),           // ← example sentence
+    level: String(w.level||"A2"), cat: String(w.cat||"General"),
+    review: String(w.review||""), mastered: !!w.mastered, includeQuiz: !!w.includeQuiz,
+    reps: Array.isArray(w.reps)?w.reps.map(x=>String(x??"")):[], 
+    srs: w.srs ? { interval:Number(w.srs.interval||1), ease:Number(w.srs.ease||2.5),
+      nextReview:String(w.srs.nextReview||todayStr()), reviews:Number(w.srs.reviews||0) } : null
+  };
+}
+
+function normalizeData(obj) {
+  if(!obj) return null;
+  return {
+    repsCount: Number(obj.repsCount||20), cols: Number(obj.cols||10),
+    hideFi: !!obj.hideFi, practiceFilter: String(obj.practiceFilter||"not_mastered"),
+    quizFilter: String(obj.quizFilter||"all"),
+    words: (Array.isArray(obj.words)?obj.words:[]).map(normalizeWord)
+  };
+}
+
+function loadData() {
+  const s = safeRead(STORAGE_KEY);
+  if(s&&Array.isArray(s.words)) return normalizeData(s);
+  return {repsCount:20,cols:10,hideFi:false,practiceFilter:"not_mastered",quizFilter:"all",words:[]};
+}
+
+let data = loadData();
+function save(){ localStorage.setItem(STORAGE_KEY,JSON.stringify(data)); }
+
+/* ══════════════════════════════════════════════════════
+   HELPERS
+══════════════════════════════════════════════════════ */
+function todayStr(){ return new Date().toISOString().slice(0,10); }
+function ns(s){ return (s||"").replace(/\s+/g," ").trim(); }
+function sc(s){ s=ns(s); return s?s[0].toUpperCase()+s.slice(1):""; }
+function nfi(s){ return ns(s).toLowerCase(); }
+function mk(s){ return (s||"").toLowerCase().replace(/[^a-z0-9äöå]/gi,""); }
+function esc(s){ return String(s??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;"); }
+function hasPracticed(w){ return Array.isArray(w.reps)&&w.reps.some(v=>(v||"").trim()); }
+function isSrsDue(w){ return w.srs && w.srs.nextReview <= todayStr(); }
+function srsBadge(w){
+  if(!w.srs) return '<span class="badge badge-srs-new">New</span>';
+  if(isSrsDue(w)) return '<span class="badge badge-srs-due">Due</span>';
+  return '<span class="badge badge-srs-review">Review</span>';
+}
+
+function getCategories(){
+  return ["all",...Array.from(new Set(data.words.map(w=>w.cat||"General"))).sort()];
+}
+
+function getPracticeIndexes(){
+  const mode=data.practiceFilter||"not_mastered";
+  const level=$("filterLevel")?$("filterLevel").value:"all";
+  const cat=$("filterCat")?$("filterCat").value:"all";
+  return data.words.map((_,i)=>i).filter(i=>{
+    const w=data.words[i];
+    if(level!=="all"&&w.level!==level) return false;
+    if(cat!=="all"&&w.cat!==cat) return false;
+    if(mode==="all") return true;
+    if(mode==="not_mastered") return !w.mastered;
+    if(mode==="new_only") return !w.mastered&&!hasPracticed(w)&&!(w.review||"").trim();
+    if(mode==="srs_due") return isSrsDue(w);
+    return !w.mastered;
+  });
+}
+
+/* ══════════════════════════════════════════════════════
+   TABS
+══════════════════════════════════════════════════════ */
+document.querySelectorAll(".tab").forEach(tab=>{
+  tab.onclick=()=>{
+    document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+    document.querySelectorAll(".page").forEach(p=>p.classList.remove("visible"));
+    tab.classList.add("active");
+    const id="page-"+tab.dataset.tab;
+    $(id).classList.add("visible");
+    if(tab.dataset.tab==="flashcard") startFlashcards();
+    if(tab.dataset.tab==="quiz") startQuiz();
+    if(tab.dataset.tab==="srs") initSRS();
+    if(tab.dataset.tab==="stats") renderStats();
+    if(tab.dataset.tab==="manage") renderManage();
+  };
+});
+
+/* ══════════════════════════════════════════════════════
+   CATEGORY FILTER
+══════════════════════════════════════════════════════ */
+function populateCatFilter(){
+  const sel=$("filterCat"); const cur=sel.value; sel.innerHTML="";
+  getCategories().forEach(c=>{
+    const o=document.createElement("option");
+    o.value=c; o.textContent=c==="all"?"All categories":c;
+    if(c===cur) o.selected=true; sel.appendChild(o);
+  });
+}
+
+/* ══════════════════════════════════════════════════════
+   PROGRESS
+══════════════════════════════════════════════════════ */
+function updateProgress(){
+  const total=data.words.length, mastered=data.words.filter(w=>w.mastered).length;
+  const a2=data.words.filter(w=>w.level==="A2").length, b1=data.words.filter(w=>w.level==="B1").length;
+  $("progCount").textContent=total;
+  $("progFill").style.width=Math.min(100,(total/3000)*100)+"%";
+  $("progA2").style.width=Math.min(100,(a2/1500)*100)+"%";
+  $("progB1").style.width=Math.min(100,(b1/1500)*100)+"%";
+  $("topTotal").textContent=total; $("topMastered").textContent=mastered;
+}
+
+/* ══════════════════════════════════════════════════════
+   PRACTICE RENDER
+══════════════════════════════════════════════════════ */
+function render(){
+  $("selReps").value=String(data.repsCount);
+  $("selCols").value=String(data.cols);
+  $("practiceFilter").value=String(data.practiceFilter||"not_mastered");
+  populateCatFilter(); updateProgress();
+
+  const grid=$("grid"); grid.innerHTML="";
+  grid.style.gridTemplateColumns=`repeat(${data.cols},minmax(0,1fr))`;
+  const idxs=getPracticeIndexes();
+  $("statTotal").textContent=data.words.length;
+  $("statMastered").textContent=data.words.filter(w=>w.mastered).length;
+  $("statShown").textContent=idxs.length;
+
+  idxs.forEach(i=>{
+    const w=data.words[i];
+    const due=isSrsDue(w);
+    const col=document.createElement("div");
+    col.className="word-card"+(data.hideFi?" hide-fi":"")+(w.mastered?" mastered":"")+(due?" srs-due":"");
+
+    let repLines="";
+    for(let r=0;r<data.repsCount;r++){
+      repLines+=`<div class="rep-line"><input class="rep-input" data-word="${i}" data-row="${r}" value="${esc(w.reps[r]||"")}"></div>`;
+    }
+    const lvlBadge=w.level?`<span class="badge badge-${w.level.toLowerCase()}">${esc(w.level)}</span>`:"";
+    const catBadge=w.cat?`<span class="badge badge-cat">${esc(w.cat)}</span>`:"";
+
+    col.innerHTML=`
+      <div class="card-head">
+        <div class="word-en">${esc(w.en)}</div>
+        <div class="word-fi">${esc(w.fi)}</div>
+        ${w.ar?`<div class="word-ar">${esc(w.ar)}</div>`:""}
+        ${w.ex?`<div class="word-ex">${esc(w.ex)}</div>`:""}
+        <div class="card-badges">${lvlBadge}${catBadge}${srsBadge(w)}</div>
+        <div class="card-meta">
+          <button class="meta-btn ${w.mastered?"active":""}" onclick="data.words[${i}].mastered=!data.words[${i}].mastered;save();render();">${w.mastered?"✓ Mastered":"Mastered?"}</button>
+          <button class="meta-btn ${w.includeQuiz?"active":""}" onclick="data.words[${i}].includeQuiz=!data.words[${i}].includeQuiz;save();">Quiz</button>
+          <button class="meta-btn" onclick="startSRSForWord(${i})">SRS</button>
+          <button class="meta-btn" onclick="if(confirm('Clear reps for this word?')){data.words[${i}].reps=[];save();render();}">Clear reps</button>
+          <button class="meta-btn danger" onclick="if(confirm('Delete?')){data.words.splice(${i},1);save();render();}">✕</button>
+        </div>
+      </div>
+      <div class="card-reps">${repLines}</div>
+      <div class="card-review">
+        <div class="review-label">Review</div>
+        <input class="review-input" value="${esc(w.review||"")}" placeholder="From memory…">
+      </div>`;
+
+    col.querySelector(".review-input").oninput=function(){ data.words[i].review=this.value; save(); };
+    grid.appendChild(col);
+  });
+
+  grid.querySelectorAll(".rep-input").forEach(inp=>{
+    inp.oninput=function(){ data.words[Number(this.dataset.word)].reps[Number(this.dataset.row)]=this.value; save(); };
+    inp.addEventListener("keydown",e=>{
+      const wi=Number(inp.dataset.word),r=Number(inp.dataset.row);
+      const visible=getPracticeIndexes(), pos=visible.indexOf(wi);
+      const go=(tw,tr)=>{ if(tr<0||tr>=data.repsCount||tw===undefined)return; const el=document.querySelector(`.rep-input[data-word="${tw}"][data-row="${tr}"]`); if(el)el.focus(); };
+      if(e.key==="Enter"||e.key==="ArrowDown"){e.preventDefault();go(wi,r+1);}
+      else if(e.key==="ArrowUp"){e.preventDefault();go(wi,r-1);}
+      else if(e.key==="ArrowRight"){e.preventDefault();go(visible[pos+1],r);}
+      else if(e.key==="ArrowLeft"){e.preventDefault();go(visible[pos-1],r);}
+    });
+  });
+}
+
+/* ══════════════════════════════════════════════════════
+   CONTROLS
+══════════════════════════════════════════════════════ */
+$("btnToggleHide").onclick=()=>{ data.hideFi=!data.hideFi; save(); render(); };
+$("practiceFilter").onchange=()=>{ data.practiceFilter=$("practiceFilter").value; save(); render(); };
+$("filterLevel").onchange=()=>render();
+$("filterCat").onchange=()=>render();
+$("selReps").onchange=()=>{ data.repsCount=Number($("selReps").value); save(); render(); };
+$("selCols").onchange=()=>{ data.cols=Number($("selCols").value); save(); render(); };
+
+/* ══════════════════════════════════════════════════════
+   ADD WORD
+══════════════════════════════════════════════════════ */
+$("btnAdd").onclick=()=>{
+  const en=sc($("inEn").value), fi=nfi($("inFi").value);
+  const ar=ns($("inAr").value), ex=ns($("inEx").value);
+  const level=$("inLevel").value||"A2", cat=ns($("inCat").value)||"General";
+  if(!en||!fi){ showToast("Fill in English and Finnish fields.","#c0392b"); return; }
+  const existsFi=data.words.find(w=>mk(w.fi)===mk(fi));
+  const existsEn=data.words.find(w=>mk(w.en)===mk(en));
+  if(existsFi&&!confirm(`"${fi}" already exists as "${existsFi.en}". Add anyway?`)) return;
+  else if(existsEn&&!confirm(`"${en}" already used for "${existsEn.fi}". Add anyway?`)) return;
+  data.words.push({en,fi,ar,ex,level,cat,review:"",mastered:false,includeQuiz:false,reps:[],srs:null});
+  $("inEn").value=$("inFi").value=$("inAr").value=$("inEx").value=$("inCat").value="";
+  save(); render(); showToast("Word added! ("+data.words.length+" total)");
+};
+
+/* ══════════════════════════════════════════════════════
+   DATA MANAGEMENT
+══════════════════════════════════════════════════════ */
+$("btnResetAll").onclick=()=>{ if(confirm("DELETE EVERYTHING? Cannot be undone.")){ data.words=[]; save(); render(); showToast("All data cleared."); } };
+$("btnExport").onclick=()=>{
+  const csv=[["Front","Back"],...data.words.map(w=>[(w.ar?`${w.en} / ${w.ar}`:w.en), w.fi+(w.ex?` — ${w.ex}`:"")])]
+    .map(r=>r.map(v=>/[,"\n]/.test(v)?`"${v.replace(/"/g,'""')}"`:v).join(",")).join("\n");
+  dl("finnish_a2b1.csv","\uFEFF"+csv,"text/csv");
+};
+$("btnBackup").onclick=()=>{ dl("vocab_backup_a2b1.json",JSON.stringify(data,null,2),"application/json"); };
+$("btnRestore").onclick=()=>{ $("restoreFile").click(); };
+$("restoreFile").onchange=async e=>{
+  const file=e.target.files[0]; if(!file)return;
+  try{
+    const json=JSON.parse(await file.text());
+    const restored=normalizeData(json.data||json);
+    if(restored&&Array.isArray(restored.words)){ data=restored; save(); render(); showToast("Restored "+data.words.length+" words!"); }
+    else throw new Error("Invalid format");
+  }catch{ showToast("Could not read file.","#c0392b"); }
+  finally{ e.target.value=""; }
+};
+function dl(name,content,type){ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([content],{type})); a.download=name; a.click(); }
+
+/* ══════════════════════════════════════════════════════
+   SRS — SPACED REPETITION (SM-2 simplified)
+══════════════════════════════════════════════════════ */
+function initSRSForWord(w){
+  if(!w.srs) w.srs={ interval:1, ease:2.5, nextReview:todayStr(), reviews:0 };
+}
+
+// rating: 0=forgot, 1=hard, 2=good, 3=easy
+function applySRS(w, rating){
+  initSRSForWord(w);
+  const s=w.srs;
+  s.reviews++;
+  if(rating===0){ s.interval=1; s.ease=Math.max(1.3,s.ease-0.2); }
+  else if(rating===1){ s.interval=Math.max(1,Math.round(s.interval*1.2)); s.ease=Math.max(1.3,s.ease-0.15); }
+  else if(rating===2){ s.interval=Math.round(s.interval*s.ease); s.ease=Math.max(1.3,s.ease); }
+  else if(rating===3){ s.interval=Math.round(s.interval*s.ease*1.3); s.ease=Math.min(3.5,s.ease+0.1); }
+  s.interval=Math.min(s.interval,365);
+  const next=new Date(); next.setDate(next.getDate()+s.interval);
+  s.nextReview=next.toISOString().slice(0,10);
+}
+
+// Jump directly to SRS tab for one word (from card's SRS button)
+function startSRSForWord(idx){
+  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("visible"));
+  document.querySelector('[data-tab="srs"]').classList.add("active");
+  $("page-srs").classList.add("visible");
+  // Force this single word as the queue
+  srsQueue=[idx]; srsPos=0; renderSRSQueue(); showSRSCard();
+}
+
+let srsQueue=[], srsPos=0;
+
+function initSRS(){
+  const due=data.words.map((_,i)=>i).filter(i=>isSrsDue(data.words[i])||!data.words[i].srs);
+  // Mix: due first, then new words (without srs)
+  const dueNow=due.filter(i=>data.words[i].srs&&isSrsDue(data.words[i]));
+  const newW=due.filter(i=>!data.words[i].srs).slice(0,10); // max 10 new per session
+  srsQueue=[...dueNow.sort(()=>Math.random()-.5),...newW.sort(()=>Math.random()-.5)];
+  srsPos=0;
+  renderSRSQueue();
+  if(!srsQueue.length){ $("srsCard").style.display="none"; $("srsDone").style.display=""; }
+  else{ $("srsCard").style.display=""; $("srsDone").style.display="none"; showSRSCard(); }
+}
+
+function renderSRSQueue(){
+  const due=data.words.filter(w=>w.srs&&isSrsDue(w)).length;
+  const newW=data.words.filter(w=>!w.srs).length;
+  const learning=data.words.filter(w=>w.srs&&w.srs.interval<=3&&!isSrsDue(w)).length;
+  $("srsQueue").innerHTML=`
+    <div class="srs-stat"><div class="sn" style="color:var(--danger)">${due}</div><div class="sl">Due</div></div>
+    <div class="srs-stat"><div class="sn" style="color:var(--blue)">${newW}</div><div class="sl">New</div></div>
+    <div class="srs-stat"><div class="sn" style="color:var(--warn)">${learning}</div><div class="sl">Learning</div></div>
+    <div class="srs-stat"><div class="sn">${srsQueue.length-srsPos>0?srsQueue.length-srsPos:0}</div><div class="sl">In session</div></div>
+  `;
+}
+
+function showSRSCard(){
+  if(srsPos>=srsQueue.length){ $("srsCard").style.display="none"; $("srsDone").style.display=""; return; }
+  const w=data.words[srsQueue[srsPos]];
+  $("srsWordEn").textContent=w.en;
+  $("srsWordAr").textContent=w.ar||"";
+  $("srsWordFi").textContent=w.fi;
+  $("srsWordEx").textContent=w.ex||"";
+  $("srsFront").style.display=""; $("srsBack").style.display="none";
+}
+
+function srsFlip(){ $("srsFront").style.display="none"; $("srsBack").style.display=""; }
+
+function srsRate(rating){
+  const idx=srsQueue[srsPos];
+  const w=data.words[idx];
+  initSRSForWord(w);
+  applySRS(w,rating);
+  if(rating===0||rating===1){ srsQueue.push(idx); } // re-queue if forgotten/hard
+  save(); srsPos++; renderSRSQueue(); showSRSCard();
+}
+
+/* ══════════════════════════════════════════════════════
+   FLASHCARDS
+══════════════════════════════════════════════════════ */
+let fcOrder=[],fcPos=0;
+
+function fcGetWords(){
+  const f=$("fcFilter").value;
+  let idxs=data.words.map((_,i)=>i);
+  if(f==="not_mastered") idxs=idxs.filter(i=>!data.words[i].mastered);
+  else if(f==="srs_due") idxs=idxs.filter(i=>isSrsDue(data.words[i]));
+  else if(f==="A2") idxs=idxs.filter(i=>data.words[i].level==="A2");
+  else if(f==="B1") idxs=idxs.filter(i=>data.words[i].level==="B1");
+  return idxs.sort(()=>Math.random()-.5);
+}
+
+function startFlashcards(){
+  fcOrder=fcGetWords(); fcPos=0;
+  $("flashcard").classList.remove("flipped");
+  $("fcDone").style.display="none"; $("flashcard").style.display=""; $("fcControls").style.display="none";
+  showFlashcard();
+}
+
+function showFlashcard(){
+  if(!fcOrder.length||fcPos>=fcOrder.length){
+    $("fcDone").style.display=""; $("flashcard").style.display="none"; $("fcControls").style.display="none";
+    $("fcCounter").textContent="Done!"; return;
+  }
+  $("flashcard").classList.remove("flipped"); $("fcControls").style.display="none";
+  const w=data.words[fcOrder[fcPos]];
+  const mode=$("fcMode").value;
+  const showFi=(mode==="fi2en")||(mode==="random"&&Math.random()>.5);
+  $("fcWordFront").textContent=showFi?w.fi:w.en;
+  $("fcSubFront").textContent=showFi?(w.ar||""):"";
+  $("fcHintFront").textContent=showFi?"Finnish — tap to see English":"English — tap to see Finnish";
+  $("fcWordBack").textContent=showFi?w.en:w.fi;
+  $("fcSubBack").textContent=showFi?"":( w.ar||"");
+  $("fcEx").textContent=w.ex||"";
+  const badge=$("fcBadge"); badge.textContent=w.level||"A2";
+  badge.className="fc-badge badge-"+(w.level||"a2").toLowerCase();
+  $("fcCounter").textContent=`${fcPos+1} / ${fcOrder.length}`;
+}
+
+function flipCard(){
+  if(!fcOrder.length||fcPos>=fcOrder.length)return;
+  $("flashcard").classList.toggle("flipped");
+  if($("flashcard").classList.contains("flipped")) $("fcControls").style.display="flex";
+}
+
+function fcNext(knew){
+  if(!knew) fcOrder.push(fcOrder[fcPos]);
+  fcPos++; $("flashcard").classList.remove("flipped");
+  setTimeout(showFlashcard,50); $("fcControls").style.display="none";
+}
+
+$("btnRestartFC").onclick=startFlashcards;
+$("fcMode").onchange=startFlashcards;
+$("fcFilter").onchange=startFlashcards;
+
+/* ══════════════════════════════════════════════════════
+   QUIZ — TYPE + MULTIPLE CHOICE
+══════════════════════════════════════════════════════ */
+let quizOrder=[],quizPos=0,hasChecked=false,quizMode="type",mcAnswered=false;
+
+function setQuizMode(mode,el){
+  quizMode=mode;
+  document.querySelectorAll(".quiz-mode-tab").forEach(t=>t.classList.remove("active"));
+  el.classList.add("active");
+  $("typeMode").style.display=mode==="type"?"":"none";
+  $("mcMode").style.display=mode==="mc"?"":"none";
+  startQuiz();
+}
+
+function buildQuizSet(){
+  const f=data.quizFilter;
+  let idxs=data.words.map((_,i)=>i);
+  if(f==="not_mastered") idxs=idxs.filter(i=>!data.words[i].mastered);
+  else if(f==="practiced") idxs=idxs.filter(i=>hasPracticed(data.words[i]));
+  else if(f==="srs_due") idxs=idxs.filter(i=>isSrsDue(data.words[i]));
+  else if(f==="A2") idxs=idxs.filter(i=>data.words[i].level==="A2");
+  else if(f==="B1") idxs=idxs.filter(i=>data.words[i].level==="B1");
+  return idxs.sort(()=>Math.random()-.5);
+}
+
+function startQuiz(){ quizOrder=buildQuizSet(); quizPos=0; showQuestion(); }
+
+function showQuestion(){
+  hasChecked=false; mcAnswered=false;
+  $("qResult").textContent="Type the Finnish word above."; $("qResult").className="quiz-result neutral";
+  $("mcResult").textContent="Pick the correct Finnish word."; $("mcResult").className="quiz-result neutral";
+  $("qAnswer").value="";
+  if(!quizOrder.length||quizPos>=quizOrder.length){
+    $("qEn").textContent="Quiz complete! 🎉"; $("qAr").textContent=""; $("qEx").textContent="";
+    $("qCount").textContent=`${quizOrder.length} / ${quizOrder.length}`;
+    $("qProgFill").style.width="100%";
+    $("qAnswer").style.display="none"; $("mcOptions").innerHTML=""; return;
+  }
+  $("qAnswer").style.display="";
+  const w=data.words[quizOrder[quizPos]];
+  $("qCount").textContent=`${quizPos+1} / ${quizOrder.length}`;
+  $("qProgFill").style.width=(quizPos/quizOrder.length*100)+"%";
+  $("qEn").textContent=w.en;
+  $("qAr").textContent=w.ar||"";
+  $("qEx").textContent=w.ex||"";
+  if(quizMode==="mc") buildMCOptions(quizOrder[quizPos]);
+  else setTimeout(()=>$("qAnswer").focus(),50);
+}
+
+function buildMCOptions(correctIdx){
+  const correct=data.words[correctIdx];
+  // get 3 random wrong answers from other words
+  const others=data.words.map((_,i)=>i).filter(i=>i!==correctIdx&&data.words[i].fi);
+  const wrongIdxs=others.sort(()=>Math.random()-.5).slice(0,3);
+  const choices=[correctIdx,...wrongIdxs].sort(()=>Math.random()-.5);
+  $("mcOptions").innerHTML=choices.map(idx=>{
+    const w=data.words[idx];
+    return `<button class="mc-btn" onclick="checkMC(${idx},${correctIdx},this)">${esc(w.fi)}</button>`;
+  }).join("");
+  $("btnMcNext").disabled=true;
+}
+
+function checkMC(chosen,correct,btn){
+  if(mcAnswered) return;
+  mcAnswered=true;
+  $("btnMcNext").disabled=false;
+  document.querySelectorAll(".mc-btn").forEach(b=>b.disabled=true);
+  if(chosen===correct){
+    btn.classList.add("correct");
+    $("mcResult").innerHTML="✅ <strong>Correct!</strong>"; $("mcResult").className="quiz-result ok";
+  } else {
+    btn.classList.add("wrong");
+    document.querySelectorAll(".mc-btn").forEach(b=>{ if(b.onclick.toString().includes(`(${correct},`)){ b.classList.add("correct"); } });
+    $("mcResult").innerHTML=`❌ Wrong! Correct: <strong>${esc(data.words[correct].fi)}</strong>`; $("mcResult").className="quiz-result bad";
+    quizOrder.push(quizOrder[quizPos]);
+  }
+}
+
+$("btnCheck").onclick=()=>{
+  if(hasChecked||quizPos>=quizOrder.length)return;
+  const w=data.words[quizOrder[quizPos]];
+  const user=mk($("qAnswer").value), correct=mk(w.fi);
+  if(!user){ showToast("Please type an answer first!"); return; }
+  hasChecked=true;
+  if(user===correct){ $("qResult").innerHTML="<strong>✅ Correct!</strong>"; $("qResult").className="quiz-result ok"; }
+  else { $("qResult").innerHTML=`❌ Wrong! The answer is: <strong>${esc(w.fi)}</strong>`; $("qResult").className="quiz-result bad"; quizOrder.push(quizOrder[quizPos]); }
+};
+$("btnReveal").onclick=()=>{
+  if(hasChecked||quizPos>=quizOrder.length)return;
+  const w=data.words[quizOrder[quizPos]];
+  $("qResult").innerHTML=`Answer: <strong>${esc(w.fi)}</strong>`; $("qResult").className="quiz-result bad";
+  hasChecked=true; quizOrder.push(quizOrder[quizPos]);
+};
+$("btnNext").onclick=()=>{ if(quizPos>=quizOrder.length)return; if(!hasChecked){showToast("Check or reveal first.");return;} quizPos++; showQuestion(); };
+$("btnMcNext").onclick=()=>{ if(quizPos>=quizOrder.length)return; quizPos++; showQuestion(); };
+$("qAnswer").onkeydown=e=>{ if(e.key==="Enter")$("btnCheck").click(); };
+$("quizFilter").onchange=()=>{ data.quizFilter=$("quizFilter").value; save(); startQuiz(); };
+$("btnStartQuiz").onclick=startQuiz;
+
+/* ══════════════════════════════════════════════════════
+   STATS
+══════════════════════════════════════════════════════ */
+function renderStats(){
+  const total=data.words.length, mastered=data.words.filter(w=>w.mastered).length;
+  const a2=data.words.filter(w=>w.level==="A2").length, b1=data.words.filter(w=>w.level==="B1").length;
+  const practiced=data.words.filter(w=>hasPracticed(w)).length;
+  const srsTotal=data.words.filter(w=>w.srs).length;
+  const srsDue=data.words.filter(w=>isSrsDue(w)).length;
+  const streak=getStreak(), totalDays=getTotalDays(), totalMins=getTotalMinutes();
+
+  $("statsGrid").innerHTML=`
+    <div class="stat-card accent"><div class="stat-num">${total}</div><div class="stat-label">Total words</div></div>
+    <div class="stat-card"><div class="stat-num">${mastered}</div><div class="stat-label">Mastered</div></div>
+    <div class="stat-card"><div class="stat-num">${practiced}</div><div class="stat-label">Practiced</div></div>
+    <div class="stat-card"><div class="stat-num">${a2}</div><div class="stat-label">A2 words</div></div>
+    <div class="stat-card"><div class="stat-num">${b1}</div><div class="stat-label">B1 words</div></div>
+    <div class="stat-card"><div class="stat-num">${3000-total}</div><div class="stat-label">Remaining to goal</div></div>
+    <div class="stat-card"><div class="stat-num">${srsTotal}</div><div class="stat-label">In SRS</div></div>
+    <div class="stat-card" style="border-color:#fca5a5;background:#fff5f5;"><div class="stat-num" style="color:var(--danger)">${srsDue}</div><div class="stat-label" style="color:#991b1b">SRS due today</div></div>
+    <div class="stat-card" style="border-color:#f59e0b;background:#fffbeb;"><div class="stat-num" style="color:#b45309">🔥 ${streak}</div><div class="stat-label" style="color:#92400e">Day streak</div></div>
+    <div class="stat-card"><div class="stat-num">${totalDays}</div><div class="stat-label">Days visited</div></div>
+    <div class="stat-card"><div class="stat-num">${totalMins<60?totalMins+"m":Math.floor(totalMins/60)+"h"}</div><div class="stat-label">Total time spent</div></div>
+  `;
+  renderCalendar();
+
+  const catMap={};
+  data.words.forEach(w=>{ catMap[w.cat||"General"]=(catMap[w.cat||"General"]||0)+1; });
+  const maxCat=Math.max(1,...Object.values(catMap));
+  $("catList").innerHTML=Object.entries(catMap).sort((a,b)=>b[1]-a[1]).map(([cat,cnt])=>`
+    <div class="cat-row">
+      <div class="cat-name">${esc(cat)}</div>
+      <div class="cat-bar-wrap"><div class="cat-bar-fill" style="width:${(cnt/maxCat*100).toFixed(0)}%"></div></div>
+      <div class="cat-count">${cnt}</div>
+    </div>`).join("")||"<div style='color:var(--ink3);font-size:13px;'>No words yet.</div>";
+
+  const lvlData=[["A2",a2,1500],["B1",b1,1500]];
+  $("levelList").innerHTML=lvlData.map(([l,c,g])=>`
+    <div class="cat-row">
+      <div class="cat-name">${l}</div>
+      <div class="cat-bar-wrap"><div class="cat-bar-fill" style="width:${(c/g*100).toFixed(0)}%"></div></div>
+      <div class="cat-count">${c} / ${g}</div>
+    </div>`).join("");
+}
+
+/* ══════════════════════════════════════════════════════
+   MANAGE
+══════════════════════════════════════════════════════ */
+function renderManage(){
+  const q=($("manageSearch").value||"").toLowerCase(), lvl=$("manageLevel").value;
+  const filtered=data.words.map((w,i)=>({w,i})).filter(({w})=>{
+    const ml=lvl==="all"||w.level===lvl;
+    const mq=!q||w.en.toLowerCase().includes(q)||w.fi.includes(q)||(w.ar||"").includes(q)||(w.cat||"").toLowerCase().includes(q)||(w.ex||"").toLowerCase().includes(q);
+    return ml&&mq;
+  });
+  $("manageList").innerHTML=filtered.slice(0,100).map(({w,i})=>`
+    <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);">
+      <span class="badge badge-${(w.level||"a2").toLowerCase()}" style="flex-shrink:0">${esc(w.level||"A2")}</span>
+      <span style="font-weight:600;min-width:90px;font-size:13px;">${esc(w.fi)}</span>
+      <span style="color:var(--ink3);font-size:12px;flex:1;">${esc(w.en)}${w.ar?" / "+esc(w.ar):""}${w.ex?` — <em>${esc(w.ex)}</em>`:""}</span>
+      <span class="badge badge-cat" style="flex-shrink:0">${esc(w.cat||"General")}</span>
+      <button class="btn-sm btn-danger" onclick="if(confirm('Delete?')){data.words.splice(${i},1);save();render();renderManage();}">✕</button>
+    </div>`).join("")||`<div style="color:var(--ink3);font-size:13px;">No words found.</div>`;
+  if(filtered.length>100) $("manageList").innerHTML+=`<div style="color:var(--ink3);font-size:12px;padding:6px;">Showing 100 of ${filtered.length} — search to narrow down.</div>`;
+}
+$("manageSearch").oninput=renderManage;
+$("manageLevel").onchange=renderManage;
+
+/* ══════════════════════════════════════════════════════
+   STREAK & SESSION TRACKING
+══════════════════════════════════════════════════════ */
+const ACT_KEY="fi_vocab_activity_v1";
+function loadActivity(){ try{return JSON.parse(localStorage.getItem(ACT_KEY)||"{}");}catch{return{};} }
+function saveActivity(a){ localStorage.setItem(ACT_KEY,JSON.stringify(a)); }
+
+function recordVisit(){
+  const a=loadActivity(), today=todayStr();
+  if(!a.days) a.days={};
+  if(!a.days[today]) a.days[today]={visits:0,minutes:0};
+  a.days[today].visits+=1; a.sessionStart=Date.now(); saveActivity(a);
+}
+
+function recordSessionTime(){
+  const a=loadActivity(); if(!a.sessionStart)return;
+  const mins=Math.round((Date.now()-a.sessionStart)/60000); if(mins<=0)return;
+  const today=todayStr(); if(!a.days)a.days={};
+  if(!a.days[today])a.days[today]={visits:0,minutes:0};
+  a.days[today].minutes=(a.days[today].minutes||0)+mins;
+  a.sessionStart=Date.now(); saveActivity(a); updateTopbarTime();
+}
+
+function getStreak(){
+  const a=loadActivity(); if(!a.days)return 0;
+  const days=Object.keys(a.days).sort().reverse(); if(!days.length)return 0;
+  const today=todayStr(), yest=new Date(Date.now()-86400000).toISOString().slice(0,10);
+  if(days[0]!==today&&days[0]!==yest)return 0;
+  let streak=0,cur=new Date(days[0]);
+  for(let i=0;i<days.length;i++){
+    const d=new Date(days[i]);
+    if(Math.round((cur-d)/86400000)>1)break;
+    streak++; cur=d;
+  }
+  return streak;
+}
+function getTotalDays(){ const a=loadActivity(); return a.days?Object.keys(a.days).length:0; }
+function getTotalMinutes(){ const a=loadActivity(); if(!a.days)return 0; return Object.values(a.days).reduce((s,d)=>s+(d.minutes||0),0); }
+
+function updateTopbarTime(){
+  const a=loadActivity(); const stored=a.days&&a.days[todayStr()]?a.days[todayStr()].minutes||0:0;
+  const live=a.sessionStart?Math.floor((Date.now()-a.sessionStart)/60000):0;
+  const total=stored+live;
+  $("topTime").textContent=total<60?total+"m":Math.floor(total/60)+"h "+(total%60)+"m";
+  $("topStreak").textContent=getStreak();
+}
+
+function renderCalendar(){
+  const a=loadActivity(), days=a.days||{}, today=new Date(), weeks=12;
+  const maxMin=Math.max(1,...Object.values(days).map(d=>d.minutes||0));
+  let html='<div style="display:flex;gap:3px;align-items:flex-start;">';
+  html+='<div style="display:flex;flex-direction:column;gap:3px;padding-top:18px;">';
+  ["Mon","","Wed","","Fri","","Sun"].forEach(d=>{ html+=`<div style="height:12px;font-size:9px;color:var(--ink3);line-height:12px;width:24px;">${d}</div>`; });
+  html+='</div>';
+  for(let w=weeks-1;w>=0;w--){
+    html+='<div style="display:flex;flex-direction:column;gap:3px;">';
+    const ws=new Date(today); ws.setDate(today.getDate()-(w*7)-today.getDay()+1);
+    const ml=w%4===0?ws.toLocaleDateString("en",{month:"short"}):"";
+    html+=`<div style="height:14px;font-size:9px;color:var(--ink3);text-align:center;">${ml}</div>`;
+    for(let d=0;d<7;d++){
+      const date=new Date(today);
+      date.setDate(today.getDate()-(w*7)-(6-d)+(today.getDay()===0?-6:1-today.getDay()));
+      const ds=date.toISOString().slice(0,10), dd=days[ds];
+      const mins=dd?(dd.minutes||0):0, isFuture=date>today, isToday=ds===todayStr();
+      let bg="var(--surface)";
+      if(!isFuture&&mins>0){ const intensity=Math.max(0.15,mins/maxMin); bg=`rgb(${Math.round(45+82*(1-intensity))},${Math.round(106+82*intensity)},79)`; }
+      html+=`<div title="${isFuture?"":ds+": "+mins+" min"}" style="width:12px;height:12px;border-radius:3px;background:${bg};border:${isToday?"2px solid var(--accent)":"1px solid transparent"};${isFuture?"opacity:.3":""}"></div>`;
+    }
+    html+='</div>';
+  }
+  html+='</div><div style="margin-top:8px;font-size:11px;color:var(--ink3);">Each square = one day. Darker = more time spent.</div>';
+  $("calendarHeatmap").innerHTML=html;
+}
+
+recordVisit(); updateTopbarTime();
+setInterval(()=>{ recordSessionTime(); updateTopbarTime(); },60000);
+window.addEventListener("beforeunload",recordSessionTime);
+
+/* ══════════════════════════════════════════════════════
+   BOOT
+══════════════════════════════════════════════════════ */
+render();
+</script>
+</body>
+</html>
